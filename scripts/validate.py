@@ -39,4 +39,23 @@ for path in sorted(Path("skills").glob("*/SKILL.md")):
         print(f"      - {e}")
     failed |= bool(errors)
 
+import json
+for mf in ("plugin.json", "marketplace.json"):
+    try:
+        json.load(open(f".claude-plugin/{mf}"))
+        print(f"OK    .claude-plugin/{mf}")
+    except Exception as e:
+        print(f"FAIL  .claude-plugin/{mf}: {e}")
+        failed = True
+
+# adapters must carry the same body as the canonical SKILL.md
+strip = lambda t: t.split("---\n", 2)[2].strip()
+skill_body = strip(Path("skills/lean-loop/SKILL.md").read_text())
+for adapter in [Path("adapters/cursor/lean-loop.mdc")]:
+    if strip(adapter.read_text()) == skill_body:
+        print(f"OK    {adapter} (matches SKILL.md body)")
+    else:
+        print(f"FAIL  {adapter} drifted from skills/lean-loop/SKILL.md — regenerate it")
+        failed = True
+
 sys.exit(1 if failed else 0)

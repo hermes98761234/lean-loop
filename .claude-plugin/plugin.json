@@ -1,0 +1,19 @@
+{
+  "name": "lean-loop",
+  "description": "Compact coding-discipline skill for small/local models: assumptions out loud, done as a runnable check, least code, evidence before 'done'",
+  "version": "1.0.0",
+  "author": {
+    "name": "Volodymyr Kopytsia",
+    "email": "volodymyr.kopytsia@gmail.com"
+  },
+  "homepage": "https://github.com/hermes98761234/lean-loop",
+  "repository": "https://github.com/hermes98761234/lean-loop",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "small-models",
+    "discipline",
+    "yagni",
+    "verification"
+  ]
+}

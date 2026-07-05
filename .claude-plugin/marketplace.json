@@ -1,0 +1,23 @@
+{
+  "name": "lean-loop",
+  "owner": {
+    "name": "Volodymyr Kopytsia",
+    "email": "volodymyr.kopytsia@gmail.com"
+  },
+  "metadata": {
+    "description": "Compact coding-discipline skill for AI agents on small/local models",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "lean-loop",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hermes98761234/lean-loop.git"
+      },
+      "description": "Karpathy guidelines × Superpowers loop in <500 words, built for small models",
+      "version": "1.0.0",
+      "strict": true
+    }
+  ]
+}

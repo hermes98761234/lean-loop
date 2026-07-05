@@ -32,14 +32,26 @@ Step 3  Run the check, paste output   ("should work" ≠ done)
 
 ## Install
 
-**Claude Code** (personal skill):
+**Claude Code** (plugin marketplace):
 
-```bash
-git clone https://github.com/hermes98761234/lean-loop
-cp -r lean-loop/skills/lean-loop ~/.claude/skills/
+```
+/plugin marketplace add hermes98761234/lean-loop
+/plugin install lean-loop@lean-loop
 ```
 
-Any other harness that reads `SKILL.md` files (Codex, Cursor, OpenCode, …): copy `skills/lean-loop/` into its skills directory.
+Or as a plain personal skill: `cp -r lean-loop/skills/lean-loop ~/.claude/skills/`
+
+**Other agents** — clone the repo, then one command per harness (the skill is one markdown file; each agent just reads it from its own location):
+
+| Agent | Command (from your project root) |
+|---|---|
+| Codex CLI / App | `sed '1,/^---$/d' lean-loop/skills/lean-loop/SKILL.md >> AGENTS.md` |
+| Cursor | `mkdir -p .cursor/rules && cp lean-loop/adapters/cursor/lean-loop.mdc .cursor/rules/` |
+| GitHub Copilot | `sed '1,/^---$/d' lean-loop/skills/lean-loop/SKILL.md >> .github/copilot-instructions.md` |
+| Gemini CLI | `sed '1,/^---$/d' lean-loop/skills/lean-loop/SKILL.md >> GEMINI.md` |
+| OpenCode / others | `sed '1,/^---$/d' lean-loop/skills/lean-loop/SKILL.md >> AGENTS.md` |
+
+The `sed` strips the Claude-specific frontmatter; everything below it is plain agent-agnostic markdown. CI verifies adapters never drift from the canonical `SKILL.md`.
 
 ## Tested, not vibed
 
